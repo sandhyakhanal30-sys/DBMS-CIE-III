@@ -26,15 +26,14 @@ CREATE TABLE sandhya_Product (
     Price DECIMAL(10,2),
     CategoryID INT,
     SellerID INT,
-    FOREIGN KEY (CategoryID) REFERENCES sandhya_Category(CategoryID),
-    FOREIGN KEY (SellerID) REFERENCES sandhya_Seller(SellerID)
+   
 );
 
 CREATE TABLE sandhya_Order (
     OrderID INT PRIMARY KEY,
     CustomerID INT,
     OrderDate DATE,
-    FOREIGN KEY (CustomerID) REFERENCES sandhya_Customer(CustomerID)
+   
 );
 
 CREATE TABLE sandhya_OrderDetails (
@@ -42,8 +41,7 @@ CREATE TABLE sandhya_OrderDetails (
     OrderID INT,
     ProductID INT,
     Quantity INT,
-    FOREIGN KEY (OrderID) REFERENCES sandhya_Order(OrderID),
-    FOREIGN KEY (ProductID) REFERENCES sandhya_Product(ProductID)
+   
 );
 
 CREATE TABLE sandhya_Payment (
@@ -51,7 +49,6 @@ CREATE TABLE sandhya_Payment (
     OrderID INT,
     Amount DECIMAL(10,2),
     PaymentMethod VARCHAR(50),
-    FOREIGN KEY (OrderID) REFERENCES sandhya_Order(OrderID)
 );
 
 CREATE TABLE sandhya_Review (
@@ -59,13 +56,12 @@ CREATE TABLE sandhya_Review (
     CustomerID INT,
     ProductID INT,
     Rating INT,
-    FOREIGN KEY (CustomerID) REFERENCES sandhya_Customer(CustomerID),
-    FOREIGN KEY (ProductID) REFERENCES sandhya_Product(ProductID)
+   
 );
 
 CREATE TABLE sandhya_ShippingAddress (
     AddressID INT PRIMARY KEY,
     CustomerID INT,
     Address VARCHAR(200),
-    FOREIGN KEY (CustomerID) REFERENCES sandhya_Customer(CustomerID)
+  
 );
